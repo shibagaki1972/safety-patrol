@@ -179,8 +179,9 @@ proj(){
   const p=S.proj;
   if(!p)return`<h2>工事登録</h2><p>${btn('newProj','','工事を新しく登録する','main')}</p><ul class="list">${projs().map(x=>{const a=byId('people',x.agentId);return`<li><div class="t"><b>${esc(x.name)}</b><br><span class="sub">現場代理人：${esc(a?a.name+'　'+a.tel:'未登録')}</span>${x.breaks.map(b=>`<br><span class="sub">${esc(holName(b))}：${esc(period(b))}</span>`).join('')||'<br><span class="ngt">休暇期間が未登録です</span>'}</div><div class="row">${btn('recFor',x.id,'記録する')}${btn('editProj',x.id,'編集')}${delb('projects',x.id)}</div></li>`}).join('')}</ul>`;
   const ag=peeps().filter(x=>x.agent||x.id===p.agentId),pt=peeps().filter(x=>x.patrol||p.patrolIds.includes(x.id)),a=byId('people',p.agentId);
+  if(p.telFor!==p.agentId){p.telFor=p.agentId;p.agentTel=a?.tel||''}
   return`<h2>${p.id?'工事を編集する':'工事を登録する'}</h2><div class="cols"><section>${inp('proj.name','工事名',p.name,'maxlength="100"')}${inp('proj.contractor','請負者',p.contractor,'maxlength="60"')}
-  ${sel('proj.agentId','現場代理人',p.agentId,ag.map(x=>[x.id,x.name]),'現場代理人を選択')}<p>連絡先：${esc(a?.tel||'現場代理人を選ぶと表示されます')}</p>
+  ${sel('proj.agentId','現場代理人',p.agentId,ag.map(x=>[x.id,x.name]),'現場代理人を選択')}${inp('proj.agentTel','現場代理人の連絡先（携帯）',p.agentTel,'type="tel" maxlength="20"'+(a?'':' disabled placeholder="先に現場代理人を選んでください"'))}
   <fieldset><legend>パトロール員</legend><div class="row">${pt.map(x=>btn('tog','proj.patrolIds|'+x.id,esc(x.name),'',`aria-pressed="${p.patrolIds.includes(x.id)}"`)).join('')}${btn('go','people','氏名を登録する')}</div></fieldset>
   <fieldset><legend>長期休暇と期間</legend>${p.breaks.map((b,i)=>`<div class="brk">${sel(`proj.breaks.${i}.hid`,'休暇名称',b.hid,D.holidays.map(h=>[h.id,h.name]),'休暇名称を選択')}<div class="two">${inp(`proj.breaks.${i}.start`,'開始日',b.start,'type="date"')}${inp(`proj.breaks.${i}.end`,'終了日',b.end,'type="date"')}</div>${btn('rmBreak',i,'この休暇を外す','del')}</div>`).join('')}<div class="row">${btn('addBreak','','休暇を追加する')}${btn('go','hols','休暇名称を登録する')}</div></fieldset></section>
   <section><h3>この工事で使う点検内容</h3>${checksSorted().map(c=>`<label class="pick"><input type="checkbox" data-a="tog" data-v="proj.checkIds|${esc(c.id)}" ${p.checkIds.includes(c.id)?'checked':''}><span>${esc(c.text)}</span></label>`).join('')||empty('点検内容がまだありません。')}<p style="margin-top:12px">${btn('go','checks','点検内容を作成する')}</p></section></div>
@@ -195,11 +196,11 @@ hols(){const f=S.hol;return`<div class="cols reg"><section><h2>${f.id?'休暇名
 };
 /* 使用方法。img の番号と steps の番号をそろえる */
 const HELP=[
-{part:'はじめの準備',lead:'氏名、点検内容、休暇名称は、よく使うものが登録済みです。連絡先は空欄なので「編集」で入力し、手順4で工事を登録してください。'},
+{part:'はじめの準備',lead:'氏名、点検内容、休暇名称は、よく使うものが登録済みです。手順4で、工事と現場代理人の連絡先を登録してください。'},
 {t:'1　氏名を登録する',tab:'people',img:[['people','氏名登録の画面']],steps:['「氏名登録」を押します。','氏名と連絡先（携帯）を入力します。','役割を選びます。現場代理人とパトロール員の両方を選ぶこともできます。','「登録する」を押します。']},
 {t:'2　点検内容を作成する',tab:'checks',img:[['checks','点検内容の画面']],steps:['「点検内容」を押します。','点検する内容を入力します。改行もできます。','チェックを付けておくと、登録済みのすべての工事に追加されます。','「登録する」を押します。','「上へ」「下へ」で、用紙に印刷する順番を変えられます。']},
 {t:'3　休暇の名称を登録する',tab:'hols',img:[['hols','休暇名称の画面']],steps:['「休暇名称」を押します。','夏季休暇、年末年始休暇などの名称を入力します。','「登録する」を押します。期間は次の工事登録で入力します。']},
-{t:'4　工事を登録する',tab:'proj',img:[['proj1','工事登録の画面 上半分'],['proj2','工事登録の画面 下半分']],steps:['「工事登録」を押し、「工事を新しく登録する」を押します。','工事名と請負者を入力します。','現場代理人を選びます。連絡先は自動で表示されます。','パトロール員を選びます。青くなった人が選ばれています。','「休暇を追加する」を押し、休暇名称、開始日、終了日を入れます。','この工事で使う点検内容にチェックを付けます。','「工事を保存する」を押します。']},
+{t:'4　工事を登録する',tab:'proj',img:[['proj1','工事登録の画面 上半分'],['proj2','工事登録の画面 下半分']],steps:['「工事登録」を押し、「工事を新しく登録する」を押します。','工事名と請負者を入力します。','現場代理人を選び、連絡先を入力します。一度入力すると、ほかの工事で選んだときも表示されます。','パトロール員を選びます。青くなった人が選ばれています。','「休暇を追加する」を押し、休暇名称、開始日、終了日を入れます。','この工事で使う点検内容にチェックを付けます。','「工事を保存する」を押します。']},
 {part:'パトロールのとき',lead:'現場では、ここからの手順だけを行います。'},
 {t:'5　日時とパトロール員を入れる',tab:'rec',img:[['rec1','パトロール記録の画面 上半分']],steps:['「パトロール記録」を押します。','工事名と長期休暇を選びます。','「現在時刻」なら、保存したときの日時が入ります。あとから記録するときは「入力する」を選び、日付と時間を入れます。','パトロールした人を選びます。']},
 {t:'6　点検結果と記事を入れる',tab:'rec',img:[['rec2','パトロール記録の画面 点検結果'],['rec3','パトロール記録の画面 記事と保存']],steps:['異常がなければ「すべて問題なしにする」を押すと、全項目が問題なしになります。','項目ごとに結果を変えられます。異常があれば「異常あり」を押します。','点検状況を文字で書き足せます。','「異常あり」にすると、現場代理人の連絡先が表示されます。すぐに連絡してください。','気づいたことを記事に書きます。','「保存してPDFにする」を押します。PDFがまだ不要なら「保存だけする」を押します。']},
@@ -280,9 +281,11 @@ saveProj(){once(async()=>{const p=S.proj;p.name=p.name.trim();
   if(p.breaks.some(b=>!b.hid||!b.start||!b.end))return toast('休暇の名称、開始日、終了日を入力してください。');
   if(p.breaks.some(b=>b.start>b.end))return toast('休暇の終了日が開始日より前になっています。');
   p.breaks.forEach(b=>b.name=holName(b));
-  if(!await put('projects',p.id||uid(),p))return;S.proj=null;top0();toast('工事を保存しました。')})},
+  const {telFor,agentTel,...data}=p,a=byId('people',p.agentId),tel=(agentTel||'').trim();
+  if(a&&telFor===p.agentId&&tel!==a.tel&&!await put('people',a.id,{...a,tel}))return;
+  if(!await put('projects',p.id||uid(),data))return;S.proj=null;top0();toast('工事を保存しました。')})},
 savePerson(){once(async()=>{const f=S.person;f.name=f.name.trim();if(!f.name)return toast('氏名を入力してください。');if(!f.agent&&!f.patrol)return toast('役割を選んでください。');
-  if(await put('people',f.id||uid(),{...f})){S.person=blank.person();render();toast('氏名を保存しました。')}})},
+  if(await put('people',f.id||uid(),{...f})){if(f.id&&S.proj?.telFor===f.id)S.proj.telFor=null;S.person=blank.person();render();toast('氏名を保存しました。')}})},
 saveCheck(){once(async()=>{const f=S.check,t=f.text.trim();if(!t)return toast('点検内容を入力してください。');
   const id=f.id||uid(),order=f.id?byId('checks',id)?.order??0:Math.max(0,...D.checks.map(c=>c.order||0))+1;
   if(!await put('checks',id,{text:t,order}))return;
