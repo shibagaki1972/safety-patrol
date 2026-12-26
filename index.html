@@ -138,6 +138,11 @@ function crew(){
   let c=D.people.filter(x=>p?.patrolIds.includes(x.id));if(!c.length)c=D.people.filter(x=>x.patrol);
   return[...c.map(x=>({id:x.id,name:x.name})),...old.filter(o=>!c.some(x=>x.id===o.id))];
 }
+/* 工事登録に、保存していない変更が残っているか */
+function unsaved(){
+  if(!S.proj)return false;const {telFor,agentTel,...d}=S.proj,o=byId('projects',d.id),k=x=>JSON.stringify(['name','contractor','agentId','patrolIds','checkIds','breaks'].map(n=>x[n]));
+  return o?k(d)!==k(o):!!d.name.trim();
+}
 /* 用紙に載せる内容。氏名などは記録した時点のものを残す */
 function compose(){
   const r=S.rec,p=byId('projects',r.projectId),o=r.id?byId('records',r.id):null,a=p&&byId('people',p.agentId),b=p?.breaks.find(x=>x.id===r.breakId),same=o&&o.projectId===r.projectId;
@@ -156,7 +161,7 @@ rec(){
   if(o&&o.breakId&&!breaks.some(b=>b[0]===o.breakId)&&o.projectId===r.projectId)breaks.push([o.breakId,o.holiday+'（'+period(o)+'）']);
   const po=projs().map(x=>[x.id,x.name]);if(o&&!byId('projects',o.projectId))po.push([o.projectId,o.project]);
   const c=compose(),out=c.date&&c.start&&c.end&&(c.date<c.start||c.date>c.end),ng=r.results.some(x=>x.st==='ng');
-  return`<div class="cols"><section><h2>${r.id?'記録を修正する':'パトロール記録'}</h2>
+  return`<div class="cols"><section><h2>${r.id?'記録を修正する':'パトロール記録'}</h2>${unsaved()?`<div class="warn"><p>工事登録に、保存していない変更があります。保存するまで様式には反映されません。</p>${btn('go','proj','工事登録に戻る')}</div>`:''}
   ${sel('rec.projectId','工事名',r.projectId,po,'工事を選択')}
   ${r.projectId?`${breaks.length?sel('rec.breakId','長期休暇',r.breakId,breaks,'休暇を選択'):`<div class="warn"><p>この工事には長期休暇の期間が登録されていません。</p>${btn('editProj',r.projectId,'休暇期間を登録する')}</div>`}
   <fieldset><legend>実施日時</legend><div class="row">${btn('mode','now','現在時刻','',`aria-pressed="${r.mode==='now'}"`)}${btn('mode','manual','入力する','',`aria-pressed="${r.mode==='manual'}"`)}</div>
@@ -228,6 +233,12 @@ addEventListener('resize',live);
 /* 操作 */
 const at=(path)=>{const k=path.split('.'),l=k.pop();return[k.reduce((o,x)=>o?.[x],S),l]};
 document.addEventListener('input',e=>{const b=e.target.dataset?.b;if(!b)return;const[o,k]=at(b);if(!o)return;o[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;keep();if(S.tab==='rec')live()});
+/* 工事登録で入れた連絡先は、工事の保存を待たずにその人の情報として残す */
+async function saveTel(){
+  const p=S.proj,a=p&&p.telFor===p.agentId&&byId('people',p.agentId),tel=(p?.agentTel||'').trim();
+  return a&&tel!==a.tel?put('people',a.id,{...a,tel}):false;
+}
+document.addEventListener('change',async e=>{if(e.target.id==='proj.agentTel'&&await saveTel())toast('連絡先を保存しました。様式に反映されます。')});
 /* 取り込むファイルは形を確かめ、必要な項目だけを受け取る */
 const str=(v,n=3000)=>typeof v==='string'?v.slice(0,n):'',arr=v=>Array.isArray(v)?v:[],okId=v=>typeof v==='string'&&/^[\w-]{1,60}$/.test(v),ids=v=>arr(v).filter(okId);
 const CLEAN={
@@ -242,6 +253,7 @@ async function importFile(f){
   if(o?.app!=='patrol')return toast('このアプリで書き出したファイルではありません。');
   let add=0,upd=0;
   for(const c of COLS)for(const x of arr(o[c])){if(!okId(x?.id))continue;const v={...CLEAN[c](x),id:x.id},i=D[c].findIndex(y=>y.id===x.id);if(i<0){D[c].push(v);add++}else if(JSON.stringify({...CLEAN[c](D[c][i]),id:x.id})!==JSON.stringify(v)){D[c][i]=v;upd++}}
+  if(S.proj)S.proj.telFor=null;
   if(localSave()){render();toast(`取り込みました。追加${add}件、更新${upd}件です。`)}
 }
 document.addEventListener('change',e=>{if(e.target.id==='impf'&&e.target.files[0])importFile(e.target.files[0])});
@@ -329,7 +341,7 @@ async function sheet(r,dpi){
   y+=11;
   const field=(l,v,w=140)=>{T(l,L+22,y,4.1,'right');wrap(v,w).forEach((s,i)=>{if(i)y+=6;T(s,L+27,y)})};
   field('工　事　名',r.project);y+=7;field('請負者',r.contractor);y+=7;
-  T('携帯',122,y);T(r.tel||'',135,y);field('現場代理人',r.agent,66);y+=7;
+  T('携帯',122,y);T(r.tel||D.people.find(a=>a.name===r.agent)?.tel||'',135,y);field('現場代理人',r.agent,66);y+=7;
   field('休暇期間',r.start?period(r):'');y+=8;
   const rows=r.results.map((q,i)=>{const h=zen(i+1)+'、';font(4.1);const ind=x.measureText(h).width;return{h,ind,a:wrap(q.text,M-L-4-ind),b:wrap([ST[q.st],q.note.trim()].filter(Boolean).join('　'),R-M-6)}});
   const ht=(q,m)=>Math.max(m,Math.max(q.a.length,q.b.length)*5.8+3.4);
@@ -387,7 +399,7 @@ function seed(){
 }
 mode='local';
 try{const d=JSON.parse(localStorage.getItem('patrol-data-v1'));if(d)for(const c of COLS)if(Array.isArray(d[c]))D[c]=d[c]}catch{}
-seed();loaded=true;stat('この端末に保存');
+seed();loaded=true;if(S.proj?.agentTel?.trim())saveTel();stat('この端末に保存');
 navigator.storage?.persist?.().catch(()=>{});
 render();}
 </script></body></html>
