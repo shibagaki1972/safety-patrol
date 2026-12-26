@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>休暇中 安全パトロール記録</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1722);--ink:light-dark(#14202b,#e9f0f6);--sub:light-dark(#4c5c6a,#a9b9c7);--line:light-dark(#c3ced8,#38495a);--soft:light-dark(#eaf2fa,#172738);--band:light-dark(#0b57a4,#0a3f78);--blue:light-dark(#0b57a4,#7db9f5);--fill:light-dark(#0b57a4,#1f6fc0);--red:light-dark(#c8320a,#ff8a63);--redfill:#c8320a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "BIZ UDPGothic","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:16px}
+header{background:var(--band);color:#fff;padding-top:20px}
+header .top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between}
+h1{font-size:clamp(23px,4vw,34px);line-height:1.2;margin:0}
+#stat{font-size:14px;margin:0}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+nav button{background:none;border:0;color:#fff;border-radius:6px 6px 0 0;padding:0 16px}
+nav button[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:700}
+@media(max-width:700px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{padding:0 4px;font-size:14px}nav button:last-child{grid-column:1/-1}}
+main{padding-block:24px 72px}
+h2{font-size:22px;line-height:1.3;margin:0 0 14px}h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:44em}.sub{color:var(--sub);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid #f08a24;outline-offset:2px}
+.main{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:700}
+.del{color:var(--red)}.del.sure{background:var(--redfill);color:#fff}
+input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:46px;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+textarea{resize:vertical;display:block}
+label.f{display:block;font-weight:700;margin-bottom:16px}label.f>*{margin-top:5px;font-weight:400}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;padding:0;margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media(min-width:960px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols.reg{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:700}
+button.ng[aria-pressed=true]{background:var(--redfill);border-color:var(--redfill)}
+.item{padding:14px 0;border-top:1px solid var(--line)}.item p{white-space:pre-line;font-weight:700;margin-bottom:8px}
+.item .row button{flex:1}.item input{margin-top:8px}
+.warn{background:light-dark(#fdeae3,#43200f);color:var(--ink);padding:12px 14px;border-radius:6px;margin-bottom:16px}
+.info{background:var(--soft);padding:12px 14px;border-radius:6px;margin-bottom:16px}
+.now{font-size:24px;font-weight:700;margin:10px 0 0}
+.paper{background:var(--soft);padding:16px;border-radius:6px;position:sticky;top:12px}
+.paper canvas,dialog canvas{width:100%;height:auto;display:block;background:#fff;box-shadow:0 1px 6px #0004;margin-bottom:12px}
+ul.list{list-style:none;margin:0;padding:0}ul.list>li{border-top:1px solid var(--line);padding:14px 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+ul.list .t{flex:1 1 230px;white-space:pre-line}ul.list b{overflow-wrap:anywhere}
+.ngt{color:var(--red);font-weight:700}
+.pick{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);white-space:pre-line;cursor:pointer}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;margin:2px 0;accent-color:var(--fill)}
+.brk{background:var(--soft);padding:12px;border-radius:6px;margin-bottom:10px}
+.step{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 40px;padding:28px 0;border-top:1px solid var(--line)}
+@media(min-width:800px){.step{grid-template-columns:minmax(0,420px) minmax(0,1fr)}.step .txt{position:sticky;top:20px;align-self:start}}
+.step img{width:100%;max-width:420px;height:auto;display:block;border:1px solid var(--line);border-radius:6px;margin-bottom:14px}
+.step h2{grid-column:1/-1;margin:0}.step ol{list-style:none;margin:0 0 14px;padding:0}.step li{display:flex;gap:12px;padding:7px 0}
+.step li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--redfill);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center}
+.part{background:var(--band);color:#fff;padding:12px 16px;border-radius:6px;margin:32px 0 0}.part h2{margin:0}.part p{margin:2px 0 0}
+dialog{border:0;border-radius:8px;width:min(820px,calc(100vw - 20px));max-height:92vh;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+.bar{position:sticky;top:0;background:var(--bg);padding:12px 16px;justify-content:space-between;border-bottom:1px solid var(--line)}
+#pages{padding:16px;background:var(--soft)}
+#toast{position:fixed;inset:auto 12px 16px;margin:auto;width:fit-content;max-width:calc(100vw - 24px);background:#14202b;color:#fff;border:1px solid #6d7f8f;padding:12px 18px;border-radius:6px;z-index:9;visibility:hidden}
+#toast.on{visibility:visible}
+</style></head><body>
+<header><div class="in"><div class="top"><h1>休暇中 安全パトロール記録</h1><p id="stat" role="status">読み込み中</p></div><nav id="nav" aria-label="画面の切り替え"></nav></div></header>
+<main class="in" id="main"></main>
+<dialog id="dlg" aria-label="実施記録の確認"><div class="row bar"><button id="dlgClose">閉じる</button><button id="dlgPdf" class="main">PDFにする</button></div><div id="pages"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="initial-data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const p2=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const nowTime=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
+const jdate=s=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(s||'');if(!m)return '';const y=+m[1],r=y-2018,w='日月火水木金土'[new Date(y,m[2]-1,m[3]).getDay()];return (r>0?'令和'+(r===1?'元':r):y)+'年'+(+m[2])+'月'+(+m[3])+'日（'+w+'）'};
+const period=b=>b.start||b.end?jdate(b.start)+' ～ '+jdate(b.end):'期間未登録';
+const TABS=[['rec','パトロール記録'],['list','記録一覧・PDF'],['proj','工事登録'],['people','氏名登録'],['checks','点検内容'],['hols','休暇名称'],['help','使用方法']];
+const COLS=['projects','people','checks','holidays','records'];
+const D={projects:[],people:[],checks:[],holidays:[],records:[]};
+const byId=(c,i)=>D[c].find(x=>x.id===i);
+
+/* 入力途中の内容（この端末に下書きとして残す） */
+const newRec=(projectId='')=>({id:'',projectId,breakId:'',mode:'now',date:'',time:'',patrol:[],results:[],remark:''});
+const blank={person:()=>({id:'',name:'',tel:'',agent:false,patrol:true}),check:()=>({id:'',text:'',all:true}),hol:()=>({id:'',name:''})};
+let S={tab:'rec',rec:newRec(),proj:null,person:blank.person(),check:blank.check(),hol:blank.hol(),flt:{p:'',h:''}};
+const KEY='patrol-draft-v1';
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const restore=o=>{if(o&&o.rec&&Array.isArray(o.rec.results)&&TABS.some(t=>t[0]===o.tab))S={...S,...o}};
+try{restore(JSON.parse(localStorage.getItem(KEY)))}catch{}
+let sure='',loaded=false,mode='wait',db=null;
+
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),5000)};
+const stat=m=>$('stat').textContent=m;
+
+/* 保存 */
+async function put(col,id,data){
+  if(mode==='local'){const i=D[col].findIndex(x=>x.id===id),o={...data,id};i<0?D[col].push(o):D[col][i]=o;return localSave()}
+  if(mode!=='db'||!loaded){toast('保存先に接続できていないため、保存できません。');return false}
+  try{const {id:_,...b}=data;await db.doc(col+'/'+id).set(b);return true}catch(e){return fail(e)}
+}
+async function drop(col,id){
+  if(mode==='local'){D[col]=D[col].filter(x=>x.id!==id);return localSave()}
+  if(mode!=='db'){toast('保存先に接続できていないため、削除できません。');return false}
+  try{await db.doc(col+'/'+id).delete();return true}catch(e){return fail(e)}
+}
+function localSave(){try{localStorage.setItem('patrol-data-v1',JSON.stringify(D));return true}catch{toast('この端末に保存できませんでした。');return false}}
+function fail(e){toast(e?.code==='invalid_argument'?'保存できません。編集できる権限があるか確認してください。':e?.code==='quota_exceeded'?'保存容量がいっぱいです。古い記録をPDFにしてから削除してください。':'通信できず保存できませんでした。もう一度お試しください。');return false}
+
+/* 部品 */
+const btn=(a,v,t,c='',x='')=>`<button type="button" data-a="${a}" data-v="${esc(v)}" class="${c}" ${x}>${t}</button>`;
+const inp=(b,l,v,x='')=>`<label class="f">${l}<input id="${b}" data-b="${b}" value="${esc(v)}" ${x}></label>`;
+const sel=(b,l,v,o,ph)=>`<label class="f">${l}<select id="${b}" data-b="${b}" data-r="1"><option value="">${ph}</option>${o.map(([i,t])=>`<option value="${esc(i)}" ${i===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const chk=(b,on,t)=>`<label class="pick"><input type="checkbox" id="${b}" data-b="${b}" ${on?'checked':''}><span>${t}</span></label>`;
+const delb=(col,id)=>{const k=col+'|'+id;return btn('del',k,sure===k?'本当に削除する':'削除','del'+(sure===k?' sure':''))};
+const holName=b=>byId('holidays',b.hid)?.name||b.name||'';
+const checksSorted=()=>[...D.checks].sort((a,b)=>(a.order??1e9)-(b.order??1e9)||(a.id<b.id?-1:1));
+const projs=()=>[...D.projects].sort((a,b)=>a.name.localeCompare(b.name,'ja'));
+const peeps=()=>[...D.people].sort((a,b)=>a.name.localeCompare(b.name,'ja'));
+const empty=t=>`<p class="info">${t}</p>`;
+const ST={ok:'問題なし',ng:'異常あり',na:'該当なし'};
+
+/* 記録の下書きを工事の登録内容に合わせる */
+function sync(){
+  const r=S.rec;if(!loaded||r.id)return;
+  const p=byId('projects',r.projectId);
+  if(!p){r.projectId='';r.results=[];r.breakId='';r.patrol=[];return}
+  r.results=checksSorted().filter(c=>p.checkIds.includes(c.id)).map(c=>{const o=r.results.find(x=>x.cid===c.id);return{cid:c.id,text:c.text,st:o?.st||'',note:o?.note||''}});
+  if(!p.breaks.some(b=>b.id===r.breakId)){const t=today();r.breakId=(p.breaks.find(b=>b.start<=t&&t<=b.end)||p.breaks[p.breaks.length-1])?.id||''}
+  const c=crew().map(x=>x.id);r.patrol=r.patrol.filter(i=>c.includes(i));if(c.length===1)r.patrol=c;
+}
+function crew(){
+  const r=S.rec,p=byId('projects',r.projectId),old=r.id?(byId('records',r.id)?.patrol||[]):[];
+  let c=D.people.filter(x=>p?.patrolIds.includes(x.id));if(!c.length)c=D.people.filter(x=>x.patrol);
+  return[...c.map(x=>({id:x.id,name:x.name})),...old.filter(o=>!c.some(x=>x.id===o.id))];
+}
+/* 用紙に載せる内容。氏名などは記録した時点のものを残す */
+function compose(){
+  const r=S.rec,p=byId('projects',r.projectId),o=r.id?byId('records',r.id):null,a=p&&byId('people',p.agentId),b=p?.breaks.find(x=>x.id===r.breakId),same=o&&o.projectId===r.projectId;
+  const base=same?{project:o.project,contractor:o.contractor,agent:o.agent,tel:o.tel}:{project:p?.name||'',contractor:p?.contractor||'',agent:a?.name||'',tel:a?.tel||''};
+  const brk=b&&!(same&&o.breakId===r.breakId)?{holiday:holName(b),start:b.start,end:b.end}:{holiday:o?.holiday||'',start:o?.start||'',end:o?.end||''};
+  const c=crew();
+  return{projectId:r.projectId,breakId:r.breakId,...base,...brk,date:r.mode==='now'?today():r.date,time:r.mode==='now'?nowTime():r.time,
+    patrol:r.patrol.map(i=>c.find(x=>x.id===i)).filter(Boolean),results:r.results.map(x=>({...x})),remark:r.remark};
+}
+
+const V={
+rec(){
+  sync();const r=S.rec,p=byId('projects',r.projectId),o=r.id?byId('records',r.id):null;
+  if(!D.projects.length&&!o)return`<h2>パトロール記録</h2>${empty('はじめに工事を登録してください。')}${btn('go','proj','工事を登録する','main')}`;
+  const breaks=(p?.breaks||[]).map(b=>[b.id,holName(b)+'（'+period(b)+'）']);
+  if(o&&o.breakId&&!breaks.some(b=>b[0]===o.breakId)&&o.projectId===r.projectId)breaks.push([o.breakId,o.holiday+'（'+period(o)+'）']);
+  const po=projs().map(x=>[x.id,x.name]);if(o&&!byId('projects',o.projectId))po.push([o.projectId,o.project]);
+  const c=compose(),out=c.date&&c.start&&c.end&&(c.date<c.start||c.date>c.end),ng=r.results.some(x=>x.st==='ng');
+  return`<div class="cols"><section><h2>${r.id?'記録を修正する':'パトロール記録'}</h2>
+  ${sel('rec.projectId','工事名',r.projectId,po,'工事を選択')}
+  ${r.projectId?`${breaks.length?sel('rec.breakId','長期休暇',r.breakId,breaks,'休暇を選択'):`<div class="warn"><p>この工事には長期休暇の期間が登録されていません。</p>${btn('editProj',r.projectId,'休暇期間を登録する')}</div>`}
+  <fieldset><legend>実施日時</legend><div class="row">${btn('mode','now','現在時刻','',`aria-pressed="${r.mode==='now'}"`)}${btn('mode','manual','入力する','',`aria-pressed="${r.mode==='manual'}"`)}</div>
+  ${r.mode==='now'?`<p class="now" id="clock">${jdate(today())} ${nowTime()}</p><p class="sub">保存したときの日時が記録されます。</p>`:`<div class="two" style="margin-top:12px">${inp('rec.date','日付',r.date,'type="date" data-r="1"')}${inp('rec.time','時間',r.time,'type="time"')}</div>`}
+  ${out?`<p class="warn">実施日が休暇期間（${esc(period(c))}）の外です。</p>`:''}</fieldset>
+  <fieldset><legend>パトロール員</legend><div class="row">${crew().map(x=>btn('tog','rec.patrol|'+x.id,esc(x.name),'',`aria-pressed="${r.patrol.includes(x.id)}"`)).join('')||btn('go','people','パトロール員を登録する')}</div></fieldset>
+  <h2>点検結果</h2>${r.results.length?`<p>${btn('allOk','','すべて問題なしにする')}</p>`:empty('点検内容が選ばれていません。工事登録で選択してください。')}
+  ${r.results.map((x,i)=>`<div class="item"><p>${i+1}、${esc(x.text)}</p><div class="row" role="group" aria-label="結果">${Object.entries(ST).map(([k,t])=>btn('st',i+'|'+k,t,k,`aria-pressed="${x.st===k}"`)).join('')}</div><input id="rec.results.${i}.note" data-b="rec.results.${i}.note" value="${esc(x.note)}" maxlength="300" aria-label="${i+1}番の点検状況" placeholder="点検状況を入力（任意）"></div>`).join('')}
+  ${ng?`<div class="warn">異常があるときは、すぐに現場代理人へ連絡してください。<br><b>${esc(c.agent||'現場代理人 未登録')}　${c.tel?`<a href="tel:${esc(c.tel)}">${esc(c.tel)}</a>`:'（連絡先 未登録）'}</b></div>`:''}
+  <label class="f" style="margin-top:12px">記事<textarea id="rec.remark" data-b="rec.remark" rows="6" maxlength="3000">${esc(r.remark)}</textarea></label>
+  <div class="row">${btn('saveRec','pdf','保存してPDFにする','main')}${btn('saveRec','','保存だけする')}${btn('preview','','用紙を確認')}${btn('resetRec','',r.id?'修正をやめる':'入力を消す')}</div>`:''}
+  </section><aside class="paper" id="live" aria-label="記録用紙のプレビュー"></aside></div>`},
+list(){
+  const l=shown(),hs=[...new Set(D.records.map(r=>r.holiday))].filter(Boolean).map(h=>[h,h]),ps=[...new Set(D.records.map(r=>r.project))].map(x=>[x,x]);
+  return`<h2>記録一覧</h2>${D.records.length?`<div class="two">${sel('flt.p','工事名',S.flt.p,ps,'すべての工事')}${sel('flt.h','長期休暇',S.flt.h,hs,'すべての休暇')}</div>
+  <p>${btn('bulk','',`表示中の${l.length}件をまとめてPDFにする`,'main',l.length?'':'disabled')}</p>
+  <ul class="list">${l.map(r=>{const n=r.results.filter(x=>x.st==='ng').length;return`<li><div class="t"><b>${jdate(r.date)} ${esc(r.time)}</b><br>${esc(r.project)}<br><span class="sub">${esc(r.holiday)}　${esc(r.patrol.map(x=>x.name).join('、'))}</span>${n?`<br><span class="ngt">異常あり ${n}件</span>`:''}</div><div class="row">${btn('view',r.id,'表示')}${btn('pdf',r.id,'PDF')}${btn('editRec',r.id,'修正')}${delb('records',r.id)}</div></li>`}).join('')}</ul>`:empty('まだ記録がありません。パトロール記録タブで保存すると、ここに並びます。')}<section style="margin-top:36px"><h2>データの書き出しと取り込み</h2><p>登録した内容と記録は、この端末だけに保存されています。ほかの端末に渡すときや、控えを取るときに使います。</p>
+  <div class="row">${btn('exp','master','登録内容を書き出す')}${btn('exp','all','記録も含めて書き出す')}${btn('imp','','ファイルを取り込む')}</div><input type="file" id="impf" accept=".json,application/json" hidden></section>`},
+proj(){
+  const p=S.proj;
+  if(!p)return`<h2>工事登録</h2><p>${btn('newProj','','工事を新しく登録する','main')}</p><ul class="list">${projs().map(x=>{const a=byId('people',x.agentId);return`<li><div class="t"><b>${esc(x.name)}</b><br><span class="sub">現場代理人：${esc(a?a.name+'　'+a.tel:'未登録')}</span>${x.breaks.map(b=>`<br><span class="sub">${esc(holName(b))}：${esc(period(b))}</span>`).join('')||'<br><span class="ngt">休暇期間が未登録です</span>'}</div><div class="row">${btn('recFor',x.id,'記録する')}${btn('editProj',x.id,'編集')}${delb('projects',x.id)}</div></li>`}).join('')}</ul>`;
+  const ag=peeps().filter(x=>x.agent||x.id===p.agentId),pt=peeps().filter(x=>x.patrol||p.patrolIds.includes(x.id)),a=byId('people',p.agentId);
+  return`<h2>${p.id?'工事を編集する':'工事を登録する'}</h2><div class="cols"><section>${inp('proj.name','工事名',p.name,'maxlength="100"')}${inp('proj.contractor','請負者',p.contractor,'maxlength="60"')}
+  ${sel('proj.agentId','現場代理人',p.agentId,ag.map(x=>[x.id,x.name]),'現場代理人を選択')}<p>連絡先：${esc(a?.tel||'現場代理人を選ぶと表示されます')}</p>
+  <fieldset><legend>パトロール員</legend><div class="row">${pt.map(x=>btn('tog','proj.patrolIds|'+x.id,esc(x.name),'',`aria-pressed="${p.patrolIds.includes(x.id)}"`)).join('')}${btn('go','people','氏名を登録する')}</div></fieldset>
+  <fieldset><legend>長期休暇と期間</legend>${p.breaks.map((b,i)=>`<div class="brk">${sel(`proj.breaks.${i}.hid`,'休暇名称',b.hid,D.holidays.map(h=>[h.id,h.name]),'休暇名称を選択')}<div class="two">${inp(`proj.breaks.${i}.start`,'開始日',b.start,'type="date"')}${inp(`proj.breaks.${i}.end`,'終了日',b.end,'type="date"')}</div>${btn('rmBreak',i,'この休暇を外す','del')}</div>`).join('')}<div class="row">${btn('addBreak','','休暇を追加する')}${btn('go','hols','休暇名称を登録する')}</div></fieldset></section>
+  <section><h3>この工事で使う点検内容</h3>${checksSorted().map(c=>`<label class="pick"><input type="checkbox" data-a="tog" data-v="proj.checkIds|${esc(c.id)}" ${p.checkIds.includes(c.id)?'checked':''}><span>${esc(c.text)}</span></label>`).join('')||empty('点検内容がまだありません。')}<p style="margin-top:12px">${btn('go','checks','点検内容を作成する')}</p></section></div>
+  <div class="row">${btn('saveProj','','工事を保存する','main')}${btn('closeProj','','やめる')}</div>`},
+people(){const f=S.person;return`<div class="cols reg"><section><h2>${f.id?'氏名を編集する':'氏名を登録する'}</h2>${inp('person.name','氏名',f.name,'maxlength="40"')}${inp('person.tel','連絡先（携帯）',f.tel,'type="tel" maxlength="20"')}
+  <fieldset><legend>役割</legend>${chk('person.agent',f.agent,'現場代理人')}${chk('person.patrol',f.patrol,'パトロール員')}</fieldset><div class="row">${btn('savePerson','',f.id?'変更を保存する':'登録する','main')}${f.id?btn('clr','person','やめる'):''}</div></section>
+  <section><h2>登録済みの氏名</h2><p class="sub">どの工事でも選べます。</p><ul class="list">${peeps().map(x=>`<li><div class="t"><b>${esc(x.name)}</b>　${esc(x.tel)}<br><span class="sub">${[x.agent&&'現場代理人',x.patrol&&'パトロール員'].filter(Boolean).join('、')}</span></div><div class="row">${btn('edPerson',x.id,'編集')}${delb('people',x.id)}</div></li>`).join('')||empty('まだ登録がありません。')}</ul></section></div>`},
+checks(){const f=S.check,l=checksSorted();return`<div class="cols reg"><section><h2>${f.id?'点検内容を編集する':'点検内容を作成する'}</h2><label class="f">点検内容<textarea id="check.text" data-b="check.text" rows="4" maxlength="200">${esc(f.text)}</textarea></label>${f.id?'':chk('check.all',f.all,'登録済みのすべての工事に追加する')}<div class="row" style="margin-top:12px">${btn('saveCheck','',f.id?'変更を保存する':'登録する','main')}${f.id?btn('clr','check','やめる'):''}</div></section>
+  <section><h2>登録済みの点検内容</h2><p class="sub">どの工事でも選べます。用紙にはこの順番で印刷されます。</p><ul class="list">${l.map((x,i)=>`<li><div class="t"><b>${esc(x.text)}</b><br><span class="sub">${D.projects.filter(p=>p.checkIds.includes(x.id)).length}件の工事で使用</span></div><div class="row">${btn('mv',i+'|-1','上へ','',i?'':'disabled')}${btn('mv',i+'|1','下へ','',i<l.length-1?'':'disabled')}${btn('edCheck',x.id,'編集')}${delb('checks',x.id)}</div></li>`).join('')||empty('まだ登録がありません。')}</ul></section></div>`},
+hols(){const f=S.hol;return`<div class="cols reg"><section><h2>${f.id?'休暇名称を編集する':'休暇名称を登録する'}</h2>${inp('hol.name','長期休暇の名称',f.name,'maxlength="30"')}<div class="row">${btn('saveHol','',f.id?'変更を保存する':'登録する','main')}${f.id?btn('clr','hol','やめる'):''}</div></section>
+  <section><h2>登録済みの休暇名称</h2><p class="sub">休暇の期間は、工事登録で工事ごとに入力します。</p><ul class="list">${D.holidays.map(x=>`<li><div class="t"><b>${esc(x.name)}</b></div><div class="row">${btn('edHol',x.id,'編集')}${delb('holidays',x.id)}</div></li>`).join('')||empty('まだ登録がありません。')}</ul></section></div>`}
+};
+/* 使用方法。img の番号と steps の番号をそろえる */
+const HELP=[
+{part:'はじめの準備',lead:'氏名、点検内容、休暇名称は、よく使うものが登録済みです。連絡先は空欄なので「編集」で入力し、手順4で工事を登録してください。'},
+{t:'1　氏名を登録する',tab:'people',img:[['people','氏名登録の画面']],steps:['「氏名登録」を押します。','氏名と連絡先（携帯）を入力します。','役割を選びます。現場代理人とパトロール員の両方を選ぶこともできます。','「登録する」を押します。']},
+{t:'2　点検内容を作成する',tab:'checks',img:[['checks','点検内容の画面']],steps:['「点検内容」を押します。','点検する内容を入力します。改行もできます。','チェックを付けておくと、登録済みのすべての工事に追加されます。','「登録する」を押します。','「上へ」「下へ」で、用紙に印刷する順番を変えられます。']},
+{t:'3　休暇の名称を登録する',tab:'hols',img:[['hols','休暇名称の画面']],steps:['「休暇名称」を押します。','夏季休暇、年末年始休暇などの名称を入力します。','「登録する」を押します。期間は次の工事登録で入力します。']},
+{t:'4　工事を登録する',tab:'proj',img:[['proj1','工事登録の画面 上半分'],['proj2','工事登録の画面 下半分']],steps:['「工事登録」を押し、「工事を新しく登録する」を押します。','工事名と請負者を入力します。','現場代理人を選びます。連絡先は自動で表示されます。','パトロール員を選びます。青くなった人が選ばれています。','「休暇を追加する」を押し、休暇名称、開始日、終了日を入れます。','この工事で使う点検内容にチェックを付けます。','「工事を保存する」を押します。']},
+{part:'パトロールのとき',lead:'現場では、ここからの手順だけを行います。'},
+{t:'5　日時とパトロール員を入れる',tab:'rec',img:[['rec1','パトロール記録の画面 上半分']],steps:['「パトロール記録」を押します。','工事名と長期休暇を選びます。','「現在時刻」なら、保存したときの日時が入ります。あとから記録するときは「入力する」を選び、日付と時間を入れます。','パトロールした人を選びます。']},
+{t:'6　点検結果と記事を入れる',tab:'rec',img:[['rec2','パトロール記録の画面 点検結果'],['rec3','パトロール記録の画面 記事と保存']],steps:['異常がなければ「すべて問題なしにする」を押すと、全項目が問題なしになります。','項目ごとに結果を変えられます。異常があれば「異常あり」を押します。','点検状況を文字で書き足せます。','「異常あり」にすると、現場代理人の連絡先が表示されます。すぐに連絡してください。','気づいたことを記事に書きます。','「保存してPDFにする」を押します。PDFがまだ不要なら「保存だけする」を押します。']},
+{t:'7　PDFを保存する',tab:'list',img:[['pdf','記録用紙の確認画面']],steps:['保存すると用紙が表示されます。確認のメッセージが出たら、保存を許可してください。','もう一度PDFにするときは「PDFにする」を押します。','「閉じる」で元の画面に戻ります。']},
+{part:'あとから見直すとき',lead:'保存した記録は、いつでも開けます。'},
+{t:'8　記録を探す、直す、まとめてPDFにする',tab:'list',img:[['list','記録一覧の画面']],steps:['「記録一覧・PDF」を押します。','工事名や長期休暇で絞り込みます。','表示中の記録を、1つのPDFにまとめます。','1件ずつ、表示、PDF、修正、削除ができます。削除は2回押すと実行され、元に戻せません。']},
+{t:'9　ほかの端末に渡す、控えを取る',tab:'list',img:[['data','データの書き出しと取り込みの画面']],steps:['工事や氏名などの登録内容だけをファイルにします。受け取った人が取り込むと、同じ工事をすぐに使えます。','記録も含めた控えを作ります。機種変更の前や、休暇の終わりに作ってください。','受け取ったファイルを選びます。同じ項目はファイルの内容に置き換わり、ないものは追加されます。']},
+{part:'データについての注意',lead:'記録はこの端末だけに保存され、ほかの人には見えません。ブラウザの履歴やサイトデータを消すと記録も消えます。iPhoneでは7日ほど開かないと自動で消えることがあります。記録したらPDFを保存してください。'}
+];
+V.help=()=>`<h2>使用方法</h2><p>画面の赤い番号と、説明の番号が対応しています。画面の氏名や工事名は見本です。</p>`+HELP.map(h=>h.part?`<div class="part"><h2>${h.part}</h2><p>${h.lead}</p></div>`:`<section class="step"><h2>${h.t}</h2><div>${h.img.map(([f,a])=>`<img src="img/${f}.jpg" alt="${a}" width="630" height="${({hols:930,proj1:1260,rec3:1050,pdf:1050,data:420})[f]||1350}" loading="lazy">`).join('')}</div><div class="txt"><ol>${h.steps.map((s,i)=>`<li><i>${i+1}</i><span>${s}</span></li>`).join('')}</ol>${btn('go',h.tab,'この画面を開く')}</div></section>`).join('');
+const shown=()=>D.records.filter(r=>(!S.flt.p||r.project===S.flt.p)&&(!S.flt.h||r.holiday===S.flt.h)).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+
+function render(){
+  const f=document.activeElement?.id;
+  $('nav').innerHTML=TABS.map(([k,t])=>btn('go',k,t,'',k===S.tab?'aria-current="page"':'')).join('');
+  $('main').innerHTML=loaded||S.tab==='help'?V[S.tab]():mode==='none'?empty('データを読み込めません。Claudeにサインインしているか、このページの閲覧権限があるかを確認してください。'):empty('登録データを読み込んでいます。');
+  if(f&&$(f))$(f).focus({preventScroll:true});
+  keep();live();
+}
+let lt,ln=0;
+function live(){clearTimeout(lt);if(!$('live')||!matchMedia('(min-width:960px)').matches){if($('live'))$('live').hidden=true;return}
+  $('live').hidden=false;lt=setTimeout(async()=>{const n=++ln,cs=await sheet(compose(),100);if(n===ln&&$('live'))$('live').replaceChildren(...cs)},$('live').childElementCount?300:0)}
+addEventListener('resize',live);
+
+/* 操作 */
+const at=(path)=>{const k=path.split('.'),l=k.pop();return[k.reduce((o,x)=>o?.[x],S),l]};
+document.addEventListener('input',e=>{const b=e.target.dataset?.b;if(!b)return;const[o,k]=at(b);if(!o)return;o[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;keep();if(S.tab==='rec')live()});
+/* 取り込むファイルは形を確かめ、必要な項目だけを受け取る */
+const str=(v,n=3000)=>typeof v==='string'?v.slice(0,n):'',arr=v=>Array.isArray(v)?v:[],okId=v=>typeof v==='string'&&/^[\w-]{1,60}$/.test(v),ids=v=>arr(v).filter(okId);
+const CLEAN={
+  holidays:x=>({name:str(x.name,30)}),
+  people:x=>({name:str(x.name,40),tel:str(x.tel,20),agent:!!x.agent,patrol:!!x.patrol}),
+  checks:x=>({text:str(x.text,200),order:Number(x.order)||0}),
+  projects:x=>({name:str(x.name,100),contractor:str(x.contractor,60),agentId:str(x.agentId,60),patrolIds:ids(x.patrolIds),checkIds:ids(x.checkIds),breaks:arr(x.breaks).filter(b=>okId(b?.id)).map(b=>({id:b.id,hid:str(b.hid,60),name:str(b.name,30),start:str(b.start,10),end:str(b.end,10)}))}),
+  records:x=>({projectId:str(x.projectId,60),breakId:str(x.breakId,60),project:str(x.project,100),contractor:str(x.contractor,60),agent:str(x.agent,40),tel:str(x.tel,20),holiday:str(x.holiday,30),start:str(x.start,10),end:str(x.end,10),date:str(x.date,10),time:str(x.time,5),patrol:arr(x.patrol).filter(p=>okId(p?.id)).map(p=>({id:p.id,name:str(p.name,40)})),results:arr(x.results).map(q=>({cid:str(q?.cid,60),text:str(q?.text,200),st:ST[q?.st]?q.st:'',note:str(q?.note,300)})),remark:str(x.remark)})
+};
+async function importFile(f){
+  let o;try{o=JSON.parse(await f.text())}catch{}
+  if(o?.app!=='patrol')return toast('このアプリで書き出したファイルではありません。');
+  let add=0,upd=0;
+  for(const c of COLS)for(const x of arr(o[c])){if(!okId(x?.id))continue;const v={...CLEAN[c](x),id:x.id},i=D[c].findIndex(y=>y.id===x.id);if(i<0){D[c].push(v);add++}else if(JSON.stringify({...CLEAN[c](D[c][i]),id:x.id})!==JSON.stringify(v)){D[c][i]=v;upd++}}
+  if(localSave()){render();toast(`取り込みました。追加${add}件、更新${upd}件です。`)}
+}
+document.addEventListener('change',e=>{if(e.target.id==='impf'&&e.target.files[0])importFile(e.target.files[0])});
+document.addEventListener('change',e=>{if(e.target.dataset?.r)render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;if(a!=='del')sure='';A[a](v,b)});
+const top0=()=>{render();scrollTo(0,0)};
+let busy=false;const once=async f=>{if(busy)return;busy=true;try{await f()}finally{busy=false}};
+const A={
+go(v){S.tab=v;top0()},
+mode(v){const r=S.rec;if(v==='manual'&&!r.date){r.date=today();r.time=nowTime()}r.mode=v;render()},
+tog(v,el){const[p,id]=v.split('|'),[o,k]=at(p);o[k]=o[k].includes(id)?o[k].filter(x=>x!==id):[...o[k],id];if(el.tagName==='INPUT')keep();else render()},
+st(v){const[i,k]=v.split('|'),x=S.rec.results[i];x.st=x.st===k?'':k;render()},
+allOk(){S.rec.results.forEach(x=>x.st='ok');render()},
+resetRec(){const id=S.rec.id;S.rec=newRec(id?'':S.rec.projectId);if(id)S.tab='list';top0()},
+preview(){show([compose()])},
+saveRec(v){once(async()=>{
+  const c=compose();
+  const miss=[!c.projectId&&'工事名',!c.holiday&&'長期休暇',!(c.date&&c.time)&&'日付と時間',!c.patrol.length&&'パトロール員'].filter(Boolean);
+  if(miss.length)return toast(miss.join('、')+'を入力してください。');
+  const id=S.rec.id||c.date+'-'+uid(),blankN=c.results.filter(x=>!x.st&&!x.note.trim()).length;
+  if(!await put('records',id,c))return;
+  S.rec=newRec(c.projectId);if(v!=='pdf')S.tab='list';top0();
+  toast('記録を保存しました。'+(blankN?`未記入の点検項目が${blankN}件あります。`:''));
+  if(v==='pdf'){await show([c]);await makePdf([c])}})},
+view(v){show([byId('records',v)])},
+pdf(v){makePdf([byId('records',v)])},
+bulk(){makePdf(shown().reverse())},
+editRec(v){const r=byId('records',v);S.rec={id:v,projectId:r.projectId,breakId:r.breakId,mode:'manual',date:r.date,time:r.time,patrol:r.patrol.map(x=>x.id),results:r.results.map(x=>({...x})),remark:r.remark};S.tab='rec';top0()},
+recFor(v){if(S.rec.id||S.rec.projectId!==v)S.rec=newRec(v);S.tab='rec';top0()},
+newProj(){const last=D.projects[D.projects.length-1];S.proj={id:'',name:'',contractor:last?.contractor||'',agentId:'',patrolIds:[],checkIds:D.checks.map(c=>c.id),breaks:[]};top0()},
+editProj(v){S.proj=JSON.parse(JSON.stringify(byId('projects',v)));S.tab='proj';top0()},
+closeProj(){S.proj=null;top0()},
+addBreak(){S.proj.breaks.push({id:uid(),hid:'',name:'',start:'',end:''});render()},
+rmBreak(v){S.proj.breaks.splice(+v,1);render()},
+saveProj(){once(async()=>{const p=S.proj;p.name=p.name.trim();
+  if(!p.name)return toast('工事名を入力してください。');
+  if(p.breaks.some(b=>!b.hid||!b.start||!b.end))return toast('休暇の名称、開始日、終了日を入力してください。');
+  if(p.breaks.some(b=>b.start>b.end))return toast('休暇の終了日が開始日より前になっています。');
+  p.breaks.forEach(b=>b.name=holName(b));
+  if(!await put('projects',p.id||uid(),p))return;S.proj=null;top0();toast('工事を保存しました。')})},
+savePerson(){once(async()=>{const f=S.person;f.name=f.name.trim();if(!f.name)return toast('氏名を入力してください。');if(!f.agent&&!f.patrol)return toast('役割を選んでください。');
+  if(await put('people',f.id||uid(),{...f})){S.person=blank.person();render();toast('氏名を保存しました。')}})},
+saveCheck(){once(async()=>{const f=S.check,t=f.text.trim();if(!t)return toast('点検内容を入力してください。');
+  const id=f.id||uid(),order=f.id?byId('checks',id)?.order??0:Math.max(0,...D.checks.map(c=>c.order||0))+1;
+  if(!await put('checks',id,{text:t,order}))return;
+  if(!f.id&&f.all)for(const p of[...D.projects])if(!await put('projects',p.id,{...p,checkIds:[...p.checkIds,id]}))return;
+  if(!f.id&&S.proj)S.proj.checkIds.push(id);
+  S.check=blank.check();render();toast('点検内容を保存しました。')})},
+saveHol(){once(async()=>{const f=S.hol,n=f.name.trim();if(!n)return toast('休暇の名称を入力してください。');if(await put('holidays',f.id||uid(),{name:n})){S.hol=blank.hol();render();toast('休暇名称を保存しました。')}})},
+mv(v){once(async()=>{const[i,d]=v.split('|').map(Number),l=checksSorted();[l[i],l[i+d]]=[l[i+d],l[i]];for(let n=0;n<l.length;n++)if(l[n].order!==n+1&&!await put('checks',l[n].id,{text:l[n].text,order:n+1}))return;render()})},
+exp(v){
+  const all=v==='all',o={app:'patrol',version:1};for(const c of COLS)if(all||c!=='records')o[c]=D[c];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
+  a.download=(all?'パトロール控え_':'パトロール登録内容_')+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast('ファイルに書き出しました。電話番号が含まれるため、取り扱いに注意してください。')},
+imp(){$('impf').click()},
+edPerson(v){S.person={...blank.person(),...byId('people',v)};top0()},
+edCheck(v){S.check={id:v,text:byId('checks',v).text,all:false};top0()},
+edHol(v){S.hol={...byId('holidays',v)};top0()},
+clr(v){S[v]=blank[v]();render()},
+del(v){if(sure!==v){sure=v;return render()}sure='';const[c,id]=v.split('|');once(async()=>{if(await drop(c,id)){
+  if(S.rec.id===id)S.rec=newRec();if(S.person.id===id)S.person=blank.person();if(S.check.id===id)S.check=blank.check();if(S.hol.id===id)S.hol=blank.hol();
+  render();toast('削除しました。')}})}
+};
+
+/* A4用紙を描く（単位はmm）。画面の確認用とPDFで同じものを使う */
+const FF='"BIZ UDPGothic","Hiragino Sans","Yu Gothic",Meiryo,sans-serif',NOTE='安全パトロール実施者は異常を感じた場合は、代理人に連絡すると同時に緊急時の連絡体制をとり、代理人と相談し適当な処置をとる。';
+const FIX='休暇中安全パトロール実施記録時間者名工事請負現場代理人携帯主な点検項目状況記事続き期間～令和元年月日（）火水木金土問題なし異常あり該当、　０１２３４５６７８９0123456789:-'+NOTE;
+const zen=n=>String(n).replace(/\d/g,c=>'０１２３４５６７８９'[c]);
+async function sheet(r,dpi){
+  try{const t=FIX+JSON.stringify(r);await Promise.race([Promise.all([document.fonts.load('16px "BIZ UDPGothic"',t),document.fonts.load('700 16px "BIZ UDPGothic"',t)]),new Promise(s=>setTimeout(s,5000))])}catch{}
+  const k=dpi/25.4,out=[],L=20,R=190,M=103,B=282;let x,y;
+  const page=()=>{const c=document.createElement('canvas');c.width=Math.round(210*k);c.height=Math.round(297*k);x=c.getContext('2d');x.scale(k,k);x.fillStyle='#fff';x.fillRect(0,0,210,297);x.fillStyle='#000';x.textBaseline='middle';out.push(c)};
+  const font=(z,b)=>x.font=(b?'700 ':'400 ')+z+'px '+FF;
+  const T=(s,X,Y,z=4.1,al='left',b)=>{font(z,b);x.textAlign=al;x.fillText(s,X,Y)};
+  const line=(a,b,c,d,w=.35,col='#000')=>{x.lineWidth=w;x.strokeStyle=col;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+  const wrap=(s,w,z=4.1)=>{font(z);const o=[];for(const para of String(s||'').split('\n')){let l='';for(const ch of para){if(l&&x.measureText(l+ch).width>w&&!'、。，．）」'.includes(ch)){o.push(l);l=ch}else l+=ch}o.push(l)}return o};
+  page();
+  T((r.holiday||'長期休暇')+'中　安全パトロール実施記録',105,24,6,'center',true);
+  T(jdate(r.date)||'令和　　年　　月　　日（　　）',R,34,4.3,'right');
+  y=45;T('実施時間',112,y);T(r.time||'',133,y);line(112,y+3.6,R,y+3.6);
+  const names=r.patrol.map(a=>a.name);while(names.length<2)names.push('');
+  names.forEach((n,i)=>{y+=7.5;if(!i)T('実施者名',112,y);T(n,133,y);line(i?132:112,y+3.6,R,y+3.6)});
+  y+=11;
+  const field=(l,v,w=140)=>{T(l,L+22,y,4.1,'right');wrap(v,w).forEach((s,i)=>{if(i)y+=6;T(s,L+27,y)})};
+  field('工　事　名',r.project);y+=7;field('請負者',r.contractor);y+=7;
+  T('携帯',122,y);T(r.tel||'',135,y);field('現場代理人',r.agent,66);y+=7;
+  field('休暇期間',r.start?period(r):'');y+=8;
+  const rows=r.results.map((q,i)=>{const h=zen(i+1)+'、';font(4.1);const ind=x.measureText(h).width;return{h,ind,a:wrap(q.text,M-L-4-ind),b:wrap([ST[q.st],q.note.trim()].filter(Boolean).join('　'),R-M-6)}});
+  const ht=(q,m)=>Math.max(m,Math.max(q.a.length,q.b.length)*5.8+3.4);
+  const mins=[20,17,14,11,9],need=m=>rows.reduce((s,q)=>s+ht(q,m),0);
+  const rem=wrap(r.remark,R-L-8),after=16+8+Math.max(32,rem.length*6.2+5);
+  const m=mins.find(m=>y+8+need(m)+after<=B)??9;
+  const head=()=>{line(L,y,R,y,.5);T('主な点検項目',(L+M)/2,y+4,4.1,'center');T('点検状況',(M+R)/2,y+4,4.1,'center');for(const X of[L,M,R])line(X,y,X,y+8,.5);y+=8;line(L,y,R,y,.5)};
+  const next=()=>{page();y=18;T(r.project+'　'+jdate(r.date)+'　続き',L,y,3.8);y+=6};
+  head();
+  rows.forEach((q,i)=>{const h=ht(q,m);if(y+h>B){line(L,y,R,y,.5);next();head()}else if(i)line(L,y,R,y,.2,'#999');
+    T(q.h,L+2,y+4.6);q.a.forEach((s,j)=>T(s,L+2+q.ind,y+4.6+j*5.8));q.b.forEach((s,j)=>T(s,M+3,y+4.6+j*5.8));for(const X of[L,M,R])line(X,y,X,y+h,.5);y+=h});
+  line(L,y,R,y,.5);
+  if(y+16+8+30>B){next();line(L,y,R,y,.5)}
+  wrap(NOTE,R-L-7,3.9).forEach((s,j)=>T(s,L+2,y+5+j*5.8,3.9));line(L,y,L,y+16,.5);line(R,y,R,y+16,.5);y+=16;
+  const rest=[...rem];
+  for(;;){line(L,y,R,y,.5);T('記事',105,y+4,4.1,'center');line(L,y+8,R,y+8,.2,'#999');const n=Math.floor((B-y-11)/6.2);rest.splice(0,n).forEach((s,j)=>T(s,L+4,y+13+j*6.2));line(L,y,L,B,.5);line(R,y,R,B,.5);line(L,B,R,B,.5);if(!rest.length)break;next()}
+  if(out.length>1)out.forEach((c,i)=>{x=c.getContext('2d');T((i+1)+' / '+out.length,105,289,3.5,'center')});
+  return out;
+}
+let cur=[];
+async function show(l){cur=l;$('pages').replaceChildren();if(!$('dlg').open)$('dlg').showModal();for(const r of l)$('pages').append(...await sheet(r,130))}
+$('dlgClose').onclick=()=>$('dlg').close();$('dlgPdf').onclick=()=>makePdf(cur);
+let making=false;
+async function makePdf(l){
+  if(making||!l.length)return;if(!window.jspdf)return tell('PDFの部品を読み込めませんでした。通信環境を確認して開き直してください。');
+  making=true;const b=$('dlgPdf');b.textContent='PDFを作成中';
+  try{
+    const pdf=new jspdf.jsPDF({unit:'mm',format:'a4',compress:true});let n=0;
+    for(const r of l)for(const c of await sheet(r,200)){if(n++)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);c.width=c.height=0}
+    const f=l[0],name=(['安全パトロール実施記録',f.project,l.length>1?f.date+'から'+l.length+'件':f.date+'_'+f.time.replace(':','')].join('_')+'.pdf').replace(/[\\/:*?"<>|\s]/g,'');
+    if(mode==='local'){pdf.save(name);return}
+    const d=await window.claude.use('downloads');
+    if(!d)return tell('この画面ではPDFを保存できません。Claudeにサインインして開いてください。');
+    await d.save({filename:name,data:pdf.output('blob')});tell('PDFを保存しました。');
+  }catch(e){console.error(e);tell(e?.code==='declined'?'PDFの保存を取りやめました。':e?.code==='host_unavailable'?'このアプリではPDFを保存できません。ブラウザかパソコンで開いてください。':e?.code==='rate_limited'?'保存の確認画面が開いています。少し待ってからお試しください。':'PDFを作成できませんでした。もう一度お試しください。')}
+  finally{making=false;b.textContent='PDFにする'}
+}
+/* 確認画面が開いている間もメッセージが見えるようにする */
+const tell=m=>{($('dlg').open?$('dlg'):document.body).append($('toast'));toast(m)};
+$('dlg').addEventListener('close',()=>document.body.append($('toast')));
+
+setInterval(()=>{const c=$('clock');if(c)c.textContent=jdate(today())+' '+nowTime()},5000);
+
+/* データの読み込み。文字を入力している間は描き直さない */
+let pend=false;
+const typing=()=>document.activeElement?.matches?.('#main input:not([type=checkbox]),#main textarea,#main select');
+function refresh(){if(typing()){pend=true;return}pend=false;render()}
+document.addEventListener('focusout',()=>{if(pend)setTimeout(()=>{if(pend)refresh()},400)});
+/* 初期データ。端末ごとに、まだ入れていないものだけを追加する */
+function seed(){
+  let done=[];try{done=JSON.parse(localStorage.getItem('patrol-seeded'))||[]}catch{}
+  const I=window.INITIAL_DATA||{};let n=0;
+  for(const c of['holidays','people','checks'])for(const x of I[c]||[]){if(done.includes(x.id))continue;done.push(x.id);if(!byId(c,x.id)){D[c].push({...x});n++}}
+  if(n&&localSave())try{localStorage.setItem('patrol-seeded',JSON.stringify(done))}catch{}
+}
+mode='local';
+try{const d=JSON.parse(localStorage.getItem('patrol-data-v1'));if(d)for(const c of COLS)if(Array.isArray(d[c]))D[c]=d[c]}catch{}
+seed();loaded=true;stat('この端末に保存');
+navigator.storage?.persist?.().catch(()=>{});
+render();}
+</script></body></html>
