@@ -341,8 +341,7 @@ async function sheet(r,dpi){
   y+=11;
   const field=(l,v,w=140)=>{T(l,L+22,y,4.1,'right');wrap(v,w).forEach((s,i)=>{if(i)y+=6;T(s,L+27,y)})};
   field('工　事　名',r.project);y+=7;field('請負者',r.contractor);y+=7;
-  T('携帯',122,y);T(r.tel||D.people.find(a=>a.name===r.agent)?.tel||'',135,y);field('現場代理人',r.agent,66);y+=7;
-  field('休暇期間',r.start?period(r):'');y+=8;
+  T('携帯',122,y);T(r.tel||D.people.find(a=>a.name===r.agent)?.tel||'',135,y);field('現場代理人',r.agent,66);y+=8;
   const rows=r.results.map((q,i)=>{const h=zen(i+1)+'、';font(4.1);const ind=x.measureText(h).width;return{h,ind,a:wrap(q.text,M-L-4-ind),b:wrap([ST[q.st],q.note.trim()].filter(Boolean).join('　'),R-M-6)}});
   const ht=(q,m)=>Math.max(m,Math.max(q.a.length,q.b.length)*5.8+3.4);
   const mins=[20,17,14,11,9],need=m=>rows.reduce((s,q)=>s+ht(q,m),0);
