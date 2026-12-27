@@ -45,7 +45,7 @@ button.ng[aria-pressed=true]{background:var(--redfill);border-color:var(--redfil
 .paper{background:var(--soft);padding:16px;border-radius:6px;position:sticky;top:12px}
 .paper canvas,dialog canvas{width:100%;height:auto;display:block;background:#fff;box-shadow:0 1px 6px #0004;margin-bottom:12px}
 ul.list{list-style:none;margin:0;padding:0}ul.list>li{border-top:1px solid var(--line);padding:14px 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-ul.list .t{flex:1 1 230px;white-space:pre-line}ul.list b{overflow-wrap:anywhere}
+.tel{flex:1 1 200px;font-size:14px}ul.list .t{flex:1 1 230px;white-space:pre-line}ul.list b{overflow-wrap:anywhere}
 .ngt{color:var(--red);font-weight:700}
 .pick{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);white-space:pre-line;cursor:pointer}
 input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;margin:2px 0;accent-color:var(--fill)}
@@ -193,7 +193,7 @@ proj(){
   <div class="row">${btn('saveProj','','工事を保存する','main')}${btn('closeProj','','やめる')}</div>`},
 people(){const f=S.person;return`<div class="cols reg"><section><h2>${f.id?'氏名を編集する':'氏名を登録する'}</h2>${inp('person.name','氏名',f.name,'maxlength="40"')}${inp('person.tel','連絡先（携帯）',f.tel,'type="tel" maxlength="20"')}
   <fieldset><legend>役割</legend>${chk('person.agent',f.agent,'現場代理人')}${chk('person.patrol',f.patrol,'パトロール員')}</fieldset><div class="row">${btn('savePerson','',f.id?'変更を保存する':'登録する','main')}${f.id?btn('clr','person','やめる'):''}</div></section>
-  <section><h2>登録済みの氏名</h2><p class="sub">どの工事でも選べます。</p><ul class="list">${peeps().map(x=>`<li><div class="t"><b>${esc(x.name)}</b>　${esc(x.tel)}<br><span class="sub">${[x.agent&&'現場代理人',x.patrol&&'パトロール員'].filter(Boolean).join('、')}</span></div><div class="row">${btn('edPerson',x.id,'編集')}${delb('people',x.id)}</div></li>`).join('')||empty('まだ登録がありません。')}</ul></section></div>`},
+  <section><h2>登録済みの氏名</h2><p class="sub">連絡先は、ここに入力するとすぐに保存されます。現場代理人に選ぶと、工事登録と様式に反映されます。</p><ul class="list">${peeps().map(x=>`<li><div class="t"><b>${esc(x.name)}</b><br><span class="sub">${[x.agent&&'現場代理人',x.patrol&&'パトロール員'].filter(Boolean).join('、')}</span></div><label class="tel">連絡先（携帯）<input id="tel-${esc(x.id)}" data-tel="${esc(x.id)}" type="tel" maxlength="20" value="${esc(x.tel)}" placeholder="未登録"></label><div class="row">${btn('edPerson',x.id,'編集')}${delb('people',x.id)}</div></li>`).join('')||empty('まだ登録がありません。')}</ul></section></div>`},
 checks(){const f=S.check,l=checksSorted();return`<div class="cols reg"><section><h2>${f.id?'点検内容を編集する':'点検内容を作成する'}</h2><label class="f">点検内容<textarea id="check.text" data-b="check.text" rows="4" maxlength="200">${esc(f.text)}</textarea></label>${f.id?'':chk('check.all',f.all,'登録済みのすべての工事に追加する')}<div class="row" style="margin-top:12px">${btn('saveCheck','',f.id?'変更を保存する':'登録する','main')}${f.id?btn('clr','check','やめる'):''}</div></section>
   <section><h2>登録済みの点検内容</h2><p class="sub">どの工事でも選べます。用紙にはこの順番で印刷されます。</p><ul class="list">${l.map((x,i)=>`<li><div class="t"><b>${esc(x.text)}</b><br><span class="sub">${D.projects.filter(p=>p.checkIds.includes(x.id)).length}件の工事で使用</span></div><div class="row">${btn('mv',i+'|-1','上へ','',i?'':'disabled')}${btn('mv',i+'|1','下へ','',i<l.length-1?'':'disabled')}${btn('edCheck',x.id,'編集')}${delb('checks',x.id)}</div></li>`).join('')||empty('まだ登録がありません。')}</ul></section></div>`},
 hols(){const f=S.hol;return`<div class="cols reg"><section><h2>${f.id?'休暇名称を編集する':'休暇名称を登録する'}</h2>${inp('hol.name','長期休暇の名称',f.name,'maxlength="30"')}<div class="row">${btn('saveHol','',f.id?'変更を保存する':'登録する','main')}${f.id?btn('clr','hol','やめる'):''}</div></section>
@@ -202,7 +202,7 @@ hols(){const f=S.hol;return`<div class="cols reg"><section><h2>${f.id?'休暇名
 /* 使用方法。img の番号と steps の番号をそろえる */
 const HELP=[
 {part:'はじめの準備',lead:'氏名、点検内容、休暇名称は、よく使うものが登録済みです。手順4で、工事と現場代理人の連絡先を登録してください。'},
-{t:'1　氏名を登録する',tab:'people',img:[['people','氏名登録の画面']],steps:['「氏名登録」を押します。','氏名と連絡先（携帯）を入力します。','役割を選びます。現場代理人とパトロール員の両方を選ぶこともできます。','「登録する」を押します。']},
+{t:'1　氏名を登録する',tab:'people',img:[['people','氏名登録の画面']],steps:['「氏名登録」を押します。','氏名と連絡先（携帯）を入力します。','役割を選びます。現場代理人とパトロール員の両方を選ぶこともできます。','「登録する」を押します。','登録済みの人の連絡先は、一覧の欄に入力するだけで保存されます。現場代理人に選ぶと、この番号が様式に入ります。']},
 {t:'2　点検内容を作成する',tab:'checks',img:[['checks','点検内容の画面']],steps:['「点検内容」を押します。','点検する内容を入力します。改行もできます。','チェックを付けておくと、登録済みのすべての工事に追加されます。','「登録する」を押します。','「上へ」「下へ」で、用紙に印刷する順番を変えられます。']},
 {t:'3　休暇の名称を登録する',tab:'hols',img:[['hols','休暇名称の画面']],steps:['「休暇名称」を押します。','夏季休暇、年末年始休暇などの名称を入力します。','「登録する」を押します。期間は次の工事登録で入力します。']},
 {t:'4　工事を登録する',tab:'proj',img:[['proj1','工事登録の画面 上半分'],['proj2','工事登録の画面 下半分']],steps:['「工事登録」を押し、「工事を新しく登録する」を押します。','工事名と請負者を入力します。','現場代理人を選び、連絡先を入力します。一度入力すると、ほかの工事で選んだときも表示されます。','パトロール員を選びます。青くなった人が選ばれています。','「休暇を追加する」を押し、休暇名称、開始日、終了日を入れます。','この工事で使う点検内容にチェックを付けます。','「工事を保存する」を押します。']},
@@ -215,7 +215,7 @@ const HELP=[
 {t:'9　ほかの端末に渡す、控えを取る',tab:'list',img:[['data','データの書き出しと取り込みの画面']],steps:['工事や氏名などの登録内容だけをファイルにします。受け取った人が取り込むと、同じ工事をすぐに使えます。','記録も含めた控えを作ります。機種変更の前や、休暇の終わりに作ってください。','受け取ったファイルを選びます。同じ項目はファイルの内容に置き換わり、ないものは追加されます。']},
 {part:'データについての注意',lead:'記録はこの端末だけに保存され、ほかの人には見えません。ブラウザの履歴やサイトデータを消すと記録も消えます。iPhoneでは7日ほど開かないと自動で消えることがあります。記録したらPDFを保存してください。'}
 ];
-V.help=()=>`<h2>使用方法</h2><p>画面の赤い番号と、説明の番号が対応しています。画面の氏名や工事名は見本です。</p>`+HELP.map(h=>h.part?`<div class="part"><h2>${h.part}</h2><p>${h.lead}</p></div>`:`<section class="step"><h2>${h.t}</h2><div>${h.img.map(([f,a])=>`<img src="img/${f}.jpg" alt="${a}" width="630" height="${({hols:930,proj1:1260,rec3:1050,pdf:1050,data:420})[f]||1350}" loading="lazy">`).join('')}</div><div class="txt"><ol>${h.steps.map((s,i)=>`<li><i>${i+1}</i><span>${s}</span></li>`).join('')}</ol>${btn('go',h.tab,'この画面を開く')}</div></section>`).join('');
+V.help=()=>`<h2>使用方法</h2><p>画面の赤い番号と、説明の番号が対応しています。画面の氏名や工事名は見本です。</p>`+HELP.map(h=>h.part?`<div class="part"><h2>${h.part}</h2><p>${h.lead}</p></div>`:`<section class="step"><h2>${h.t}</h2><div>${h.img.map(([f,a])=>`<img src="img/${f}.jpg" alt="${a}" width="630" height="${({people:1450,hols:930,proj1:1260,rec3:1050,pdf:1050,data:420})[f]||1350}" loading="lazy">`).join('')}</div><div class="txt"><ol>${h.steps.map((s,i)=>`<li><i>${i+1}</i><span>${s}</span></li>`).join('')}</ol>${btn('go',h.tab,'この画面を開く')}</div></section>`).join('');
 const shown=()=>D.records.filter(r=>(!S.flt.p||r.project===S.flt.p)&&(!S.flt.h||r.holiday===S.flt.h)).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
 
 function render(){
@@ -238,6 +238,11 @@ async function saveTel(){
   const p=S.proj,a=p&&p.telFor===p.agentId&&byId('people',p.agentId),tel=(p?.agentTel||'').trim();
   return a&&tel!==a.tel?put('people',a.id,{...a,tel}):false;
 }
+document.addEventListener('change',async e=>{
+  const id=e.target.dataset?.tel,a=id&&byId('people',id);if(!a)return;const tel=e.target.value.trim();
+  if(tel===a.tel||!await put('people',id,{...a,tel}))return;
+  if(S.proj?.telFor===id)S.proj.telFor=null;if(S.person.id===id){S.person.tel=tel;if($('person.tel'))$('person.tel').value=tel}
+  keep();toast(a.name+'さんの連絡先を保存しました。')});
 document.addEventListener('change',async e=>{if(e.target.id==='proj.agentTel'&&await saveTel())toast('連絡先を保存しました。様式に反映されます。')});
 /* 取り込むファイルは形を確かめ、必要な項目だけを受け取る */
 const str=(v,n=3000)=>typeof v==='string'?v.slice(0,n):'',arr=v=>Array.isArray(v)?v:[],okId=v=>typeof v==='string'&&/^[\w-]{1,60}$/.test(v),ids=v=>arr(v).filter(okId);
